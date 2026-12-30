@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>light-anime · 搜索与观看</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">light-anime</div>
+  <nav>
+    <button id="tab-search" class="tab active" data-view="search">搜索</button>
+    <button id="tab-player" class="tab" data-view="player">观看</button>
+    <button id="tab-history" class="tab" data-view="history">历史</button>
+  </nav>
+  <div id="status"></div>
+</header>
+
+<main>
+  <section id="view-search" class="view">
+    <div class="searchbar">
+      <input id="q" type="search" autocomplete="off" placeholder="输入番剧名、原名、标签或年份" autofocus>
+      <span id="search-info"></span>
+    </div>
+    <div id="results" class="grid"></div>
+    <div id="detail" class="panel hidden">
+      <button id="detail-close" class="link">返回列表</button>
+      <h2 id="detail-title"></h2>
+      <div id="detail-meta" class="muted"></div>
+      <div id="detail-tags" class="tags"></div>
+      <h3>选集</h3>
+      <div id="episodes" class="eps"></div>
+      <button id="ep-more" class="link hidden">加载更多</button>
+      <h3>播放源</h3>
+      <div id="sources" class="sources"></div>
+      <div class="row">
+        <input id="custom-url" type="url" placeholder="或粘贴视频直链 http(s)://...">
+        <button id="use-custom">使用直链</button>
+      </div>
+      <p class="muted small">把视频文件放到项目 media/ 目录后刷新此页即可出现在播放源列表。应用不内置、不索引任何视频资源。</p>
+    </div>
+  </section>
+
+  <section id="view-player" class="view hidden">
+    <div id="player-head">
+      <span id="player-title"></span>
+      <button id="player-back" class="link">返回</button>
+    </div>
+    <video id="video" controls preload="metadata" playsinline></video>
+    <div id="player-info" class="muted small"></div>
+  </section>
+
+  <section id="view-history" class="view hidden">
+    <div class="row between">
+      <h2>观看历史</h2>
+      <button id="history-refresh" class="link">刷新</button>
+    </div>
+    <p class="muted small">记录保存在 data/history.json，启动时自动读取。</p>
+    <div id="history-list"></div>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
